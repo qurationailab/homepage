@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14262b">
+<title>고요 - 명상 타이머</title>
+<style>
+  :root {
+    --bg: #14262b;
+    --panel: #1d343a;
+    --line: #34525a;
+    --text: #eef3ee;
+    --muted: #a9bdbd;
+    --glow: #f0b48a;
+    --on-glow: #2b1a10;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    line-height: 1.5;
+    word-break: keep-all;
+  }
+  main {
+    max-width: 440px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0 auto;
+    padding: max(20px, env(safe-area-inset-top)) 20px max(28px, env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  main.running { justify-content: center; }
+  h1 { margin: 0; font-size: 1.25rem; font-weight: 600; }
+  h2 { margin: 0 0 10px; font-size: 1rem; font-weight: 600; }
+
+  .stage { position: relative; width: min(74vw, 290px); aspect-ratio: 1; margin: 0 auto; }
+  .running .stage { width: min(84vw, 350px); }
+  .ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+  .ring circle { fill: none; stroke-width: 1.5; stroke: var(--line); }
+  .ring #progress { stroke: var(--glow); stroke-linecap: round; }
+  .orb {
+    position: absolute; inset: 9%;
+    border-radius: 50%;
+    background: radial-gradient(circle, #f0b48a 0%, #cf8769 55%, #8d5e5a 100%);
+    transform: scale(.72);
+  }
+  .face {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: var(--on-glow); text-align: center;
+  }
+  #time { font-size: 2.5rem; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  #guide { font-size: 1.05rem; font-weight: 600; min-height: 1.6em; }
+  #guide:empty { display: none; }
+
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  legend { padding: 0; margin-bottom: 8px; color: var(--muted); font-size: .92rem; }
+  #settings { display: flex; flex-direction: column; gap: 18px; }
+  .options { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .options label { position: relative; }
+  .options input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .options span {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 46px; padding: 4px;
+    border: 1px solid var(--line); border-radius: 12px;
+    font-size: .95rem; text-align: center;
+  }
+  .options input:checked + span { background: var(--text); border-color: var(--text); color: var(--bg); font-weight: 600; }
+  .options input:focus-visible + span, button:focus-visible, input[type=range]:focus-visible { outline: 3px solid var(--glow); outline-offset: 3px; }
+  .hint { margin: 8px 0 0; color: var(--muted); font-size: .88rem; }
+
+  .volume { display: flex; align-items: center; gap: 14px; color: var(--muted); font-size: .92rem; }
+  .volume input { flex: 1; min-width: 0; height: 32px; accent-color: var(--glow); }
+
+  .actions { display: flex; gap: 10px; }
+  button {
+    flex: 1; min-height: 54px; padding: 0 16px;
+    border: 1px solid var(--line); border-radius: 14px;
+    background: transparent; color: var(--text);
+    font: inherit; font-weight: 600; cursor: pointer;
+  }
+  button.primary { background: var(--glow); border-color: var(--glow); color: var(--on-glow); }
+  #message { margin: 0; text-align: center; color: var(--glow); }
+
+  #records { background: var(--panel); border-radius: 18px; padding: 18px; }
+  .numbers { display: flex; gap: 28px; margin: 0 0 16px; }
+  .numbers div { display: flex; flex-direction: column-reverse; }
+  .numbers dt { color: var(--muted); font-size: .88rem; }
+  .numbers dd { margin: 0; font-size: 1.45rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  #week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; list-style: none; margin: 0; padding: 0; }
+  #week li { text-align: center; color: var(--muted); font-size: .82rem; }
+  #week .bar { height: 56px; display: flex; align-items: flex-end; margin-bottom: 4px; border-bottom: 1px solid var(--line); }
+  #week .bar i { display: block; width: 100%; background: var(--glow); border-radius: 4px 4px 0 0; }
+  #week .today { color: var(--text); font-weight: 600; }
+</style>
+</head>
+<body>
+<main id="app">
+  <h1 id="title">고요</h1>
+
+  <div class="stage">
+    <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="48"/>
+      <circle id="progress" cx="50" cy="50" r="48" pathLength="100" stroke-dasharray="0 101"/>
+    </svg>
+    <div class="orb" id="orb"></div>
+    <div class="face">
+      <div id="time" role="timer">5:00</div>
+      <div id="guide"></div>
+    </div>
+  </div>
+
+  <p id="message" role="status" hidden></p>
+
+  <div id="settings">
+    <fieldset>
+      <legend>시간</legend>
+      <div class="options" id="minutes"></div>
+    </fieldset>
+    <fieldset>
+      <legend>호흡 안내</legend>
+      <div class="options" id="breath"></div>
+      <p class="hint" id="breathHint"></p>
+    </fieldset>
+    <fieldset>
+      <legend>배경 소리</legend>
+      <div class="options" id="sound"></div>
+    </fieldset>
+  </div>
+
+  <label class="volume" id="volumeRow">소리 크기
+    <input type="range" id="volume" min="0" max="100">
+  </label>
+
+  <div class="actions">
+    <button class="primary" id="start">시작</button>
+    <button id="stop" hidden>끝내기</button>
+    <button class="primary" id="pause" hidden>잠시 멈춤</button>
+  </div>
+
+  <section id="records" aria-labelledby="recordsTitle">
+    <h2 id="recordsTitle">명상 기록</h2>
+    <dl class="numbers">
+      <div><dt>오늘</dt><dd id="today"></dd></div>
+      <div><dt>연속</dt><dd id="streak"></dd></div>
+      <div><dt>전체</dt><dd id="total"></dd></div>
+    </dl>
+    <ul id="week" aria-label="최근 7일"></ul>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+// ---------- 선택 항목 ----------
+const OPTIONS = {
+  minutes: { 3: '3분', 5: '5분', 10: '10분', 20: '20분' },
+  breath: { even: '편안하게', box: '집중', sleep: '잠들기 전', none: '없음' },
+  sound: { none: '없음', rain: '비', wave: '파도', wind: '바람' },
+};
+// [들이쉬기, 멈추기, 내쉬기, 멈추기] 초
+const BREATH = {
+  even: { steps: [4, 0, 6, 0], hint: '4초 들이쉬고 6초 내쉽니다.' },
+  box: { steps: [4, 4, 4, 4], hint: '4초씩 들이쉬고, 멈추고, 내쉬고, 멈춥니다.' },
+  sleep: { steps: [4, 7, 8, 0], hint: '4초 들이쉬고 7초 멈춘 뒤 8초 내쉽니다. 불편하면 편하게 숨 쉬세요.' },
+  none: { steps: null, hint: '안내 없이 시간만 잽니다.' },
+};
+const STEP_NAMES = ['들이쉬세요', '멈추세요', '내쉬세요', '멈추세요'];
+const MIN_RECORD_SEC = 60;
+
+// ---------- 저장 ----------
+function load(key, fallback) {
+  try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch { return fallback; }
+}
+function save(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; }
+}
+const settings = { minutes: '5', breath: 'even', sound: 'rain', volume: 50, ...load('goyo.settings', {}) };
+for (const key in OPTIONS) if (!(settings[key] in OPTIONS[key])) settings[key] = Object.keys(OPTIONS[key])[0];
+const log = load('goyo.log', {}); // { '2026-01-31': 초 }
+
+// ---------- 소리 (파일 없이 직접 만듦) ----------
+let audio, noiseBuffer, ambient;
+
+function wakeAudio() {
+  if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)();
+  return audio.resume();
+}
+function bell() {
+  if (!audio) return;
+  const t = audio.currentTime + 0.05;
+  [[1, .3, 6], [2.01, .13, 4], [2.98, .07, 2.6], [4.2, .03, 1.6]].forEach(([ratio, level, length]) => {
+    const osc = audio.createOscillator(), gain = audio.createGain();
+    osc.frequency.value = 330 * ratio;
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(level, t + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + length);
+    osc.connect(gain).connect(audio.destination);
+    osc.start(t);
+    osc.stop(t + length);
+  });
+}
+function getNoise() {
+  if (noiseBuffer) return noiseBuffer;
+  const n = audio.sampleRate * 8;
+  noiseBuffer = audio.createBuffer(2, n, audio.sampleRate);
+  for (let c = 0; c < 2; c++) {
+    const data = noiseBuffer.getChannelData(c);
+    for (let i = 0; i < n; i++) data[i] = Math.random() * 2 - 1;
+  }
+  return noiseBuffer;
+}
+const volumeLevel = () => (settings.volume / 100) ** 2;
+
+function startAmbient() {
+  stopAmbient();
+  if (settings.sound === 'none') return;
+  // 종류별: 필터, 주파수, 크기, 일렁임 주기(초), 일렁임 폭
+  const [type, freq, level, period, depth] = {
+    rain: ['highpass', 1400, .22, 13, .03],
+    wave: ['lowpass', 620, .6, 9, .48],
+    wind: ['bandpass', 380, .9, 11, .5],
+  }[settings.sound];
+  const source = audio.createBufferSource(), filter = audio.createBiquadFilter();
+  const swell = audio.createGain(), lfo = audio.createOscillator(), lfoDepth = audio.createGain();
+  const out = audio.createGain();
+  source.buffer = getNoise();
+  source.loop = true;
+  filter.type = type;
+  filter.frequency.value = freq;
+  swell.gain.value = level;
+  lfo.frequency.value = 1 / period;
+  lfoDepth.gain.value = depth;
+  out.gain.value = 0;
+  out.gain.setTargetAtTime(volumeLevel(), audio.currentTime, 0.8);
+  lfo.connect(lfoDepth).connect(swell.gain);
+  source.connect(filter).connect(swell).connect(out).connect(audio.destination);
+  source.start();
+  lfo.start();
+  ambient = { source, lfo, out };
+}
+function stopAmbient() {
+  if (!ambient) return;
+  const { source, lfo, out } = ambient;
+  out.gain.cancelScheduledValues(audio.currentTime);
+  out.gain.setTargetAtTime(0, audio.currentTime, 0.5);
+  source.stop(audio.currentTime + 3);
+  lfo.stop(audio.currentTime + 3);
+  ambient = null;
+}
+
+// ---------- 화면 꺼짐 방지 ----------
+let wakeLock;
+async function keepScreenOn() {
+  try {
+    const lock = await navigator.wakeLock.request('screen');
+    if (session && session.startedAt) wakeLock = lock; else lock.release();
+  } catch { /* 지원하지 않는 브라우저에서는 건너뜀 */ }
+}
+function letScreenSleep() {
+  if (wakeLock) wakeLock.release().catch(() => {});
+  wakeLock = null;
+}
+
+// ---------- 명상 진행 ----------
+let session = null; // { total, passed, startedAt } 단위 ms, 멈춤이면 startedAt = null
+const elapsed = () => session.passed + (session.startedAt ? Date.now() - session.startedAt : 0);
+
+function begin() {
+  session = { total: settings.minutes * 60000, passed: 0, startedAt: Date.now() };
+  showMessage('');
+  wakeAudio().then(() => {
+    if (!session || !session.startedAt) return;
+    bell();
+    startAmbient();
+  }).catch(() => {});
+  keepScreenOn();
+  render();
+  $('pause').focus();
+  window.scrollTo(0, 0);
+}
+function togglePause() {
+  if (session.startedAt) {
+    session.passed = elapsed();
+    session.startedAt = null;
+    stopAmbient();
+    letScreenSleep();
+  } else {
+    session.startedAt = Date.now();
+    wakeAudio().then(() => { if (session && session.startedAt) startAmbient(); }).catch(() => {});
+    keepScreenOn();
+  }
+  render();
+}
+function finish(completed) {
+  const seconds = Math.floor(Math.min(elapsed(), session.total) / 1000);
+  session = null;
+  stopAmbient();
+  letScreenSleep();
+  if (completed) bell();
+  if (seconds >= MIN_RECORD_SEC) {
+    const key = dayKey(new Date());
+    log[key] = (log[key] || 0) + seconds;
+    const saved = save('goyo.log', log);
+    showMessage(!saved ? '이 브라우저에서는 기록을 저장할 수 없습니다.'
+      : completed ? '명상을 마쳤습니다. 수고하셨어요.'
+      : `${Math.floor(seconds / 60)}분을 기록했습니다.`);
+  } else {
+    showMessage('1분이 안 되어 기록하지 않았습니다.');
+  }
+  render();
+  $('start').focus();
+}
+
+function breathAt(ms) {
+  const steps = BREATH[settings.breath].steps;
+  if (!steps) return { size: .5, text: '' };
+  let t = (ms / 1000) % steps.reduce((a, b) => a + b);
+  let i = 0;
+  while (t >= steps[i]) t -= steps[i++];
+  const ease = (1 - Math.cos(Math.PI * t / steps[i])) / 2;
+  return { size: [ease, 1, 1 - ease, 0][i], text: STEP_NAMES[i] };
+}
+function setText(id, text) { if ($(id).textContent !== text) $(id).textContent = text; }
+
+function drawTimer() {
+  const total = session ? session.total : settings.minutes * 60000;
+  const passed = session ? Math.min(elapsed(), total) : 0;
+  const left = Math.ceil((total - passed) / 1000);
+  setText('time', `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`);
+  $('progress').setAttribute('stroke-dasharray', `${passed / total * 100} 101`);
+  $('progress').style.visibility = passed ? 'visible' : 'hidden';
+  const breath = session ? breathAt(passed) : { size: .5, text: '' };
+  setText('guide', session && !session.startedAt ? '멈춤' : breath.text);
+  $('orb').style.transform = `scale(${.6 + .4 * breath.size})`;
+}
+function tick() {
+  if (!session || !session.startedAt) return;
+  if (elapsed() >= session.total) finish(true); else drawTimer();
+}
+(function frame() { tick(); requestAnimationFrame(frame); })();
+setInterval(tick, 1000); // 다른 탭을 보고 있을 때도 끝을 알림
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible' || !session || !session.startedAt) return;
+  keepScreenOn();
+  if (audio) audio.resume().catch(() => {});
+});
+
+// ---------- 기록 ----------
+function dayKey(d) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+function daysAgo(n) { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - n); return d; }
+function formatMinutes(sec) {
+  const m = Math.floor(sec / 60);
+  return m < 60 ? `${m}분` : `${Math.floor(m / 60)}시간${m % 60 ? ` ${m % 60}분` : ''}`;
+}
+function drawRecords() {
+  const secondsOn = n => log[dayKey(daysAgo(n))] || 0;
+  let start = secondsOn(0) ? 0 : 1, streak = 0; // 오늘 아직 안 했어도 어제까지의 연속은 유지
+  while (secondsOn(start + streak)) streak++;
+  $('today').textContent = formatMinutes(secondsOn(0));
+  $('streak').textContent = `${streak}일`;
+  $('total').textContent = formatMinutes(Object.values(log).reduce((a, b) => a + b, 0));
+
+  const week = [6, 5, 4, 3, 2, 1, 0].map(n => ({ n, sec: secondsOn(n), name: '일월화수목금토'[daysAgo(n).getDay()] }));
+  const max = Math.max(600, ...week.map(d => d.sec));
+  $('week').innerHTML = week.map(d =>
+    `<li class="${d.n ? '' : 'today'}" aria-label="${d.name}요일 ${formatMinutes(d.sec)}" title="${formatMinutes(d.sec)}">
+      <div class="bar"><i style="height:${d.sec / max * 100}%"></i></div>${d.name}</li>`).join('');
+}
+
+// ---------- 화면 ----------
+function showMessage(text) { $('message').textContent = text; $('message').hidden = !text; }
+function render() {
+  const on = !!session;
+  $('app').classList.toggle('running', on);
+  for (const id of ['title', 'settings', 'start', 'records']) $(id).hidden = on;
+  for (const id of ['stop', 'pause']) $(id).hidden = !on;
+  $('pause').textContent = on && !session.startedAt ? '계속하기' : '잠시 멈춤';
+  $('volumeRow').hidden = settings.sound === 'none';
+  $('breathHint').textContent = BREATH[settings.breath].hint;
+  drawTimer();
+  if (!on) drawRecords();
+}
+for (const key in OPTIONS) {
+  $(key).innerHTML = Object.entries(OPTIONS[key]).map(([value, name]) =>
+    `<label><input type="radio" name="${key}" value="${value}" ${value === String(settings[key]) ? 'checked' : ''}><span>${name}</span></label>`).join('');
+  $(key).addEventListener('change', e => {
+    settings[key] = e.target.value;
+    save('goyo.settings', settings);
+    render();
+  });
+}
+$('volume').value = settings.volume;
+$('volume').addEventListener('input', e => {
+  settings.volume = Number(e.target.value);
+  save('goyo.settings', settings);
+  if (ambient) ambient.out.gain.setTargetAtTime(volumeLevel(), audio.currentTime, 0.1);
+});
+$('start').addEventListener('click', begin);
+$('pause').addEventListener('click', togglePause);
+$('stop').addEventListener('click', () => finish(false));
+render();
+</script>
+</body>
+</html>
