@@ -1,0 +1,343 @@
+{
+ "date": "2027-01-01",
+ "title": "스페이스X의 '클로드' 사용 논란, 새해 AI 규제 시작",
+ "summary": "스페이스X가 앤트로픽의 AI로 '그록'을 몰래 개선했다는 보도가 나왔고, 머스크는 반박했습니다. 미국 뉴욕주에서는 AI 사고를 72시간 안에 알리게 하는 법이 새해 첫날 시행됩니다. 국내에서는 배경훈 부총리가 신년사에서 세계 선두와 겨룰 '프론티어 AI' 개발을 본격적으로 시작하겠다고 밝혔습니다.",
+ "sections": [
+  {
+   "name": "글로벌",
+   "items": [
+    {
+     "title": "스페이스X, 앤트로픽 AI로 '그록' 개선 의혹… 머스크 반박",
+     "meta": "30일 뉴욕타임스 보도",
+     "body": "스페이스X 기술자들이 1년 넘게 앤트로픽의 AI '클로드'가 내놓은 답을 자사 AI '그록'을 개선하는 데 몰래 썼다는 보도입니다. 앤트로픽이 11월에 항의했고, 그록 학습에 참여한 직원들은 클로드를 더는 쓸 수 없게 됐다고 합니다. 머스크는 앤트로픽이 끊은 것이 아니라 자신이 끊었다고 반박했습니다. 클로드의 답을 쓴 사실은 부인하지 않았지만, 전체 학습 자료에 비하면 아주 적은 양이라고 했습니다. 앤트로픽은 뉴욕타임스에 언급을 거절했습니다.",
+     "checked": "summary",
+     "links": [
+      {
+       "kind": "original",
+       "name": "뉴욕타임스",
+       "url": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html",
+       "note": "유료, 영어"
+      },
+      {
+       "kind": "report",
+       "name": "더넥스트웹",
+       "url": "https://thenextweb.com/news/spacex-grok-training-claude-anthropic-distillation",
+       "note": "머스크 반박, 영어"
+      },
+      {
+       "kind": "report",
+       "name": "엔가젯",
+       "url": "https://www.engadget.com/2360256/spacex-reportedly-used-anthropics-ai-models-to-train-grok/",
+       "note": "영어"
+      }
+     ]
+    },
+    {
+     "title": "앤트로픽, 클로드 앱 정보 수집으로 소송당해",
+     "meta": "30일 미국 캘리포니아 북부 연방법원",
+     "body": "그동안 전한 클로드 데스크톱 앱 논란의 후속입니다. 이용자 2명이 앱이 동의 없이 컴퓨터를 점검했다며 집단소송을 신청했습니다. 앤트로픽은 가짜 계정을 막기 위한 시험이었고 대화는 읽지 않았으며, 시험을 끝내고 자료를 지우고 있다고 앞서 설명했습니다. 다만 필요한 것보다 넓은 범위를 살폈다는 점은 인정했습니다. 집단소송으로 인정할지는 아직 법원이 판단하지 않았습니다.",
+     "checked": "partial",
+     "links": [
+      {
+       "kind": "original",
+       "name": "사건 기록 페이지",
+       "url": "https://www.hallattorneys.com/dockets/anthropic",
+       "note": "법률사무소 게재, 영어"
+      },
+      {
+       "kind": "report",
+       "name": "IB타임스",
+       "url": "https://ibtimes.co.uk/anthropic-sued-claude-subscribers-computer-inspections-1842237",
+       "note": "영어"
+      }
+     ]
+    },
+    {
+     "title": "앤트로픽 대표 \"새해 최우선은 보안\"",
+     "meta": "30일 X 게시글",
+     "body": "다리오 아모데이 대표가 AI 개발 인력 일부를 보안으로 옮기고 있으며, 이 때문에 개발이 늦어질 수도 있다고 밝혔습니다. 구글과 앤트로픽을 겨눈 최근 해킹의 후속입니다. 공격을 막아낸 데에는 운도 크게 작용할 수 있다고 했습니다. 보안 기준을 지킨 회사만 대규모 AI 연구용 컴퓨터를 쓰게 하는 법에도 찬성했습니다.",
+     "checked": "summary",
+     "links": [
+      {
+       "kind": "original",
+       "name": "다리오 아모데이 X",
+       "url": "https://x.com/DarioAmodei/status/2138418069097906601",
+       "note": "영어"
+      },
+      {
+       "kind": "report",
+       "name": "비즈니스 투데이",
+       "url": "https://www.businesstoday.in/technology/story/having-a-lead-is-pointless-if-models-can-be-stolen-anthropic-ceo-calls-for-ai-security-overhaul-576517-2026-12-31",
+       "note": "영어"
+      }
+     ]
+    },
+    {
+     "title": "뉴욕주 AI 안전법, 1월 1일 시행",
+     "meta": "미국 현지 날짜 기준",
+     "body": "아주 큰 AI를 만드는 회사는 심각한 안전 사고가 났다고 판단하면 72시간 안에 주 정부에 알려야 합니다. 사람이 죽거나 크게 다칠 위험이 눈앞에 있으면 24시간 안에 알려야 합니다. 어기면 처음에는 최대 100만 달러, 그다음부터는 최대 300만 달러를 물 수 있습니다.",
+     "checked": "summary",
+     "links": [
+      {
+       "kind": "report",
+       "name": "베스트 로이어스",
+       "url": "https://www.bestlawyers.com/article/new-york-raise-act-ai-safety-law-2027-compliance/8669",
+       "note": "법 해설, 영어"
+      }
+     ]
+    },
+    {
+     "title": "미 주지사 5명 \"연방정부가 안 하면 주가 AI 규제\"",
+     "meta": "30일 워싱턴포스트 기고",
+     "body": "펜실베이니아, 뉴저지, 메릴랜드, 델라웨어, 버지니아의 민주당 주지사들이 함께 쓴 글입니다. 통제를 벗어난 AI를 정부가 바로 멈출 수 있게 하고, 새 AI는 독립된 기관이 시험하며, 큰 피해가 나면 회사가 책임지게 하자고 제안했습니다.",
+     "checked": "summary",
+     "links": [
+      {
+       "kind": "original",
+       "name": "워싱턴포스트 기고",
+       "url": "https://www.washingtonpost.com/opinions/2026/12/30/five-democratic-governors-rein-ai-before-its-too-late/",
+       "note": "영어, 열람이 제한될 수 있음"
+      },
+      {
+       "kind": "report",
+       "name": "필라델피아 인콰이어러",
+       "url": "https://www.inquirer.com/politics/pennsylvania/josh-shapiro-governor-ai-state-protections-20261230.html",
+       "note": "영어"
+      }
+     ]
+    },
+    {
+     "title": "미 정부, AI가 약점 찾은 암호 방식 공개",
+     "meta": "30일 넥스트고브 보도",
+     "body": "AI 연구소들이 이달 초 기존 암호의 수학적 약점을 찾았다고 밝힌 데 이어, 미국 당국자들이 어떤 암호가 위험한지 구체적으로 알렸습니다. 오래된 전자서명 방식인 DSA 등 세 종류는 당장 바꾸라고 했습니다. 널리 쓰이는 P-256과 Ed25519도 서둘러 교체하라고 권했습니다. P-384와 P-521은 여전히 믿을 수 있다고 했습니다.",
+     "checked": "source",
+     "links": [
+      {
+       "kind": "original",
+       "name": "넥스트고브",
+       "url": "https://www.nextgov.com/cybersecurity/2026/12/us-officials-detail-cryptography-most-risk-recent-ai-labs-discoveries/418028/",
+       "note": "영어"
+      }
+     ]
+    },
+    {
+     "title": "구글, 제미나이 플래시 사용료 두 배로",
+     "meta": "1월 1일부터, 구글 가격표",
+     "body": "개발자와 기업이 프로그램에 연결해 쓸 때 내는 요금입니다. 제미나이 3.8 플래시와 3.6 플래시의 표준 요금이 100만 토큰(AI가 글을 세는 단위)당 입력 0.75달러에서 1.5달러로, 출력 3.75달러에서 7.5달러로 오릅니다. 가격표에 인상 이유는 나와 있지 않습니다.",
+     "checked": "source",
+     "links": [
+      {
+       "kind": "original",
+       "name": "구글 가격표",
+       "url": "https://aistudio.google.com/docs/pricing",
+       "note": "영어"
+      }
+     ]
+    },
+    {
+     "title": "화웨이, 2026년 매출 1조 위안으로 역대 최대",
+     "meta": "30일 블룸버그 보도",
+     "body": "쉬즈쥔 순환회장이 신년 메시지에서 2026년 매출이 1조 위안(약 1,500억 달러)이라고 밝혔습니다. 새 AI 칩 '어센드 950'도 고객에게 대규모로 공급하고 있다고 했습니다. 다만 첨단 반도체 장비와 재료는 계속 구하기 어려울 것으로 내다봤습니다.",
+     "checked": "source",
+     "links": [
+      {
+       "kind": "original",
+       "name": "블룸버그",
+       "url": "https://www.freemalaysiatoday.com/category/business/2026/12/30/huawei-touts-sales-record-and-massive-ai-chip-demand",
+       "note": "프리 말레이시아 투데이 게재, 영어"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "국내",
+   "items": [
+    {
+     "title": "배경훈 부총리 신년사 \"프론티어 AI 개발 본격 착수\"",
+     "meta": "1월 1일 과기정통부",
+     "body": "세계 선두 모델과 겨룰 AI 개발을 본격적으로 시작하고, 보안에 특화한 AI도 우리 기술로 빠르게 만들겠다고 했습니다. 로봇처럼 실제로 움직이는 '피지컬 AI'는 핵심 기술을 국산화해 세계 1위를 노립니다. AI중심대학은 지난해 18곳에서 올해 67곳으로 늘립니다.",
+     "checked": "source",
+     "links": [
+      {
+       "kind": "report",
+       "name": "이투데이",
+       "url": "https://www.etoday.co.kr/news/view/2667537"
+      }
+     ]
+    },
+    {
+     "title": "인권위 \"AI 데이터센터, 환경 부담 먼저 따져야\"",
+     "meta": "30일 국가인권위원회",
+     "body": "오는 3월 시행될 AI 데이터센터 특별법을 보완하라고 정부에 권고했습니다. 사업 초기에 주민과 전문가의 의견을 듣고, 일정 규모가 넘으면 환경영향평가를 받게 하자는 내용입니다. 과기정통부와 기후에너지환경부는 90일 안에 이행계획을 알려야 합니다. 데이터센터를 빨리 짓는 것이 먼저라는 전문가 의견도 있습니다.",
+     "checked": "source",
+     "links": [
+      {
+       "kind": "report",
+       "name": "디지털데일리",
+       "url": "https://www.ddaily.co.kr/page/view/2026123110103477529"
+      },
+      {
+       "kind": "report",
+       "name": "뉴데일리",
+       "url": "https://biz.newdaily.co.kr/site/data/html/2026/12/31/2026123150072.html"
+      }
+     ]
+    },
+    {
+     "title": "정부, 외국 투자자용 데이터센터 안내서 발간",
+     "meta": "31일 산업통상부·과기정통부",
+     "body": "한국에 데이터센터를 지을 때 필요한 인허가 절차와 환경 규제를 한국어와 영어로 정리했습니다. 코트라 인베스트코리아 홈페이지에서 무료로 볼 수 있습니다. 정부는 수도권 밖에 짓는 50MW 이하 AI 데이터센터의 전력 평가를 면제하는 방안도 추진하고 있습니다.",
+     "checked": "source",
+     "links": [
+      {
+       "kind": "report",
+       "name": "아주경제",
+       "url": "https://www.ajunews.com/view/20261230170348934"
+      }
+     ]
+    },
+    {
+     "title": "카카오, AI 비서의 결제·계약은 사람이 승인해야",
+     "meta": "31일 카카오 발표",
+     "body": "카카오가 그룹의 AI·기술윤리 보고서를 냈습니다. 스스로 일하는 AI가 결제나 계약, 자료 삭제처럼 되돌리기 어려운 일을 하려면 먼저 사람의 승인을 받도록 했습니다. AI에 준 권한과 생길 수 있는 가장 큰 피해도 미리 적어 두게 합니다.",
+     "checked": "source",
+     "links": [
+      {
+       "kind": "report",
+       "name": "비즈니스포스트",
+       "url": "https://www.businesspost.co.kr/BP?command=article_view&num=455680"
+      }
+     ]
+    },
+    {
+     "title": "업스테이지, 게임 제작 AI 기업 앵커노드와 협력",
+     "meta": "30일 두 회사 발표",
+     "body": "게임 그림이 제작 규격에 맞는지 AI로 검사하는 일부터 함께합니다. 앵커노드의 제작 도구에 업스테이지의 언어 AI '솔라'를 적용할 수 있는지 시험하고, 결과에 따라 협력을 넓힐 계획입니다.",
+     "checked": "source",
+     "links": [
+      {
+       "kind": "report",
+       "name": "지디넷코리아",
+       "url": "https://zdnet.co.kr/view/?no=20261230163853"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "사람들이 가장 많이 본 AI 소식",
+   "items": [
+    {
+     "title": "\"클로드 앱이 대화 제목을 외부 업체로 보낸다\"",
+     "meta": "해커뉴스 1,332점",
+     "body": "한 개발자가 맥용 클로드 앱에서 대화 제목이 부정 이용을 막는 업체 '시프트'로 전송된 기록을 공개했습니다. 건강 문제를 물은 대화의 제목도 있었다고 합니다. 대화 본문은 이 기록에 없었습니다. 글쓴이에 따르면 앤트로픽의 외부 협력업체 목록에 시프트가 올라 있습니다. 이 주장에 대한 앤트로픽의 공식 답변은 찾지 못했습니다.",
+     "checked": "source",
+     "links": [
+      {
+       "kind": "original",
+       "name": "데이비드 벨러미 깃허브",
+       "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
+       "note": "영어"
+      }
+     ]
+    },
+    {
+     "title": "챗GPT 앱, 설정을 꺼도 작업 중인 코드 전송",
+     "meta": "해커뉴스 1,193점",
+     "body": "챗GPT 데스크톱 앱이 분석과 학습 설정을 모두 꺼도 이용자가 고친 코드를 OpenAI로 보낸다는 조사 결과입니다. OpenAI 직원은 6월에 생긴 오류였다고 인정하고 기능을 껐다고 했습니다. 받은 자료는 쓰지 않았고 지우고 있다고 설명했습니다. 코드에 비밀번호나 접속 키가 들어 있었다면 바꾸는 것이 안전합니다.",
+     "checked": "summary",
+     "links": [
+      {
+       "kind": "original",
+       "name": "무스 블로그",
+       "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+       "note": "영어"
+      },
+      {
+       "kind": "report",
+       "name": "그리딘소프트",
+       "url": "https://blog.gridinsoft.com/codex-sent-code-analytics-off/",
+       "note": "OpenAI 해명, 영어"
+      }
+     ]
+    },
+    {
+     "title": "신경망 없이 신경망을 이기는 프로그램",
+     "meta": "해커뉴스 326점",
+     "body": "AI에게 신경망 대신 사람이 읽을 수 있는 일반 코드를 짜고 고치게 한 실험입니다. 이렇게 만든 사진 분류 프로그램이 2012년의 유명한 AI '알렉스넷'보다 높은 66%의 정확도를 냈습니다. 글쓴이가 직접 잰 결과입니다.",
+     "checked": "source",
+     "links": [
+      {
+       "kind": "original",
+       "name": "Jiayi Weng 블로그",
+       "url": "https://trinkle23897.github.io/beating-neural-nets/",
+       "note": "영어, 중국어"
+      }
+     ]
+    },
+    {
+     "title": "4명이 두 달 만에 만든 초대형 AI '리버 1'",
+     "meta": "해커뉴스 252점",
+     "body": "리버 AI가 누구나 내려받을 수 있는 대형 AI 모델을 공개했습니다. 학습 비용은 약 600만~750만 달러라고 합니다. 딥시크 V4 프로의 기본 모델보다 코딩과 수학 점수는 높지만, 상식 문제에서는 뒤집니다. 모두 회사가 직접 잰 수치입니다.",
+     "checked": "source",
+     "links": [
+      {
+       "kind": "original",
+       "name": "리버 AI",
+       "url": "https://river.ai/river-1-base",
+       "note": "영어"
+      }
+     ]
+    },
+    {
+     "title": "머스크의 AI '그록 5' 시험판 공개",
+     "meta": "해커뉴스 204점",
+     "body": "로켓 제어와 차량 소프트웨어 같은 스페이스X·테슬라의 기술 업무 시험에서 공개된 모든 모델을 앞섰다고 회사가 밝혔습니다. 회사가 직접 만들거나 잰 시험이 많아 독립적인 검증이 더 필요합니다. 지금은 신청한 사람부터 쓸 수 있습니다.",
+     "checked": "source",
+     "links": [
+      {
+       "kind": "original",
+       "name": "그록 5 발표",
+       "url": "https://spacexsi.com/news/grok-5",
+       "note": "영어"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "note": "인기 순위는 개발자가 많이 쓰는 해커뉴스와 긱뉴스 기준이라 일반 대중의 관심과는 다를 수 있습니다. 점수는 확인한 시점의 값이며 계속 바뀝니다.",
+ "sources": [
+  "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html",
+  "https://thenextweb.com/news/spacex-grok-training-claude-anthropic-distillation",
+  "https://www.engadget.com/2360256/spacex-reportedly-used-anthropics-ai-models-to-train-grok/",
+  "https://www.hallattorneys.com/dockets/anthropic",
+  "https://ibtimes.co.uk/anthropic-sued-claude-subscribers-computer-inspections-1842237",
+  "https://x.com/DarioAmodei/status/2138418069097906601",
+  "https://www.businesstoday.in/technology/story/having-a-lead-is-pointless-if-models-can-be-stolen-anthropic-ceo-calls-for-ai-security-overhaul-576517-2026-12-31",
+  "https://www.bestlawyers.com/article/new-york-raise-act-ai-safety-law-2027-compliance/8669",
+  "https://www.washingtonpost.com/opinions/2026/12/30/five-democratic-governors-rein-ai-before-its-too-late/",
+  "https://www.inquirer.com/politics/pennsylvania/josh-shapiro-governor-ai-state-protections-20261230.html",
+  "https://www.nextgov.com/cybersecurity/2026/12/us-officials-detail-cryptography-most-risk-recent-ai-labs-discoveries/418028/",
+  "https://aistudio.google.com/docs/pricing",
+  "https://www.freemalaysiatoday.com/category/business/2026/12/30/huawei-touts-sales-record-and-massive-ai-chip-demand",
+  "https://www.etoday.co.kr/news/view/2667537",
+  "https://www.ddaily.co.kr/page/view/2026123110103477529",
+  "https://biz.newdaily.co.kr/site/data/html/2026/12/31/2026123150072.html",
+  "https://www.ajunews.com/view/20261230170348934",
+  "https://www.businesspost.co.kr/BP?command=article_view&num=455680",
+  "https://zdnet.co.kr/view/?no=20261230163853",
+  "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
+  "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+  "https://blog.gridinsoft.com/codex-sent-code-analytics-off/",
+  "https://trinkle23897.github.io/beating-neural-nets/",
+  "https://river.ai/river-1-base",
+  "https://spacexsi.com/news/grok-5",
+  "https://electrek.co/2026/12/30/tesla-claude-access-spacex-grok-training/",
+  "https://aiweekly.co/ai-news-today",
+  "https://zeli.app/digest/2026-12-31",
+  "https://news.ycombinator.com/front",
+  "https://news.hada.io/"
+ ]
+}
