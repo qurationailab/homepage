@@ -13,6 +13,8 @@ import datetime, html, json, pathlib, re, urllib.parse
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "http://www.qurationailab.com"
 FLAGS = {"source": "", "summary": "요약본으로 확인", "headline": "제목만 확인"}
+# 기사 안의 링크: original 은 처음 보도하거나 발표한 글, report 는 그것을 전한 다른 보도
+KINDS = {"original": "원문", "report": "관련 보도"}
 CSS = """
 .news{margin-top:44px;overflow:hidden}.news a{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 28px;padding:24px clamp(20px,2.6vw,32px);transition:background .2s}
 .news li+li{border-top:1px solid var(--line)}.news a:hover{background:#fcfbf9}.news time{color:var(--teal);font-weight:600}.news p{color:var(--sub);margin-top:6px}
@@ -28,6 +30,8 @@ PAGE_CSS = CSS + """
 .item{padding:20px 0;border-bottom:1px solid var(--line)}.item h3{font-size:18px}.item p{margin-top:6px;color:#3b3a37}
 .meta,.flag{font:400 14px/1.5 "Noto Sans KR",sans-serif;letter-spacing:0;margin-left:6px;color:var(--sub)}
 .flag{display:inline-block;background:var(--terrasoft);color:var(--terratext);border:1px solid var(--terraline);border-radius:6px;font-size:13px;font-weight:500;padding:1px 8px}
+.item .links{font-size:14px;color:var(--sub);margin-top:10px}.links b{color:var(--ink);font-weight:600;margin-right:8px;white-space:nowrap}.links span+b{margin-left:14px}
+.links a{color:var(--teal);text-decoration:underline;text-underline-offset:3px;font-weight:500}.links a::after{content:" ↗"}.links small{font-size:13px;margin-left:4px}.links span+span::before{content:"· ";margin-left:6px}
 .info{margin-top:44px;padding:24px 26px;font-size:15px;color:var(--sub)}.info b{display:block;color:var(--ink)}.info ul{margin-top:8px}.info p+b{margin-top:18px}
 .info a{color:var(--teal);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 """
@@ -48,6 +52,8 @@ def load():
         for s in i["sections"]:
             for n in s["items"]:
                 assert n["checked"] in FLAGS, f"{f.name}: checked 값을 확인하세요"
+                for l in n.get("links", []):
+                    assert l["kind"] in KINDS and l["name"] and urllib.parse.urlsplit(l["url"]).scheme in ("http", "https"), f"{f.name}: links 를 확인하세요"
         out.append(i)
     return out
 
@@ -91,6 +97,17 @@ m.addEventListener('click',()=>m.setAttribute('aria-expanded',n.classList.toggle
 """
 
 
+def links(n):
+    out = ""
+    for kind, label in KINDS.items():
+        xs = [l for l in n.get("links", []) if l["kind"] == kind]
+        if xs:
+            out += f"<b>{label}</b>" + " ".join(
+                f'<span><a href="{e(l["url"])}" target="_blank" rel="noopener">{e(l["name"])}</a>'
+                + (f'<small>({e(l["note"])})</small>' if l.get("note") else "") + "</span>" for l in xs)
+    return f'<p class="links">{out}</p>' if out else ""
+
+
 def article(i):
     secs = []
     for s in i["sections"]:
@@ -98,7 +115,7 @@ def article(i):
             f'\n<div class="item"><h3>{e(n["title"])}'
             + (f'<span class="meta">{e(n["meta"])}</span>' if n["meta"] else "")
             + (f'<span class="flag">{FLAGS[n["checked"]]}</span>' if FLAGS[n["checked"]] else "")
-            + f'</h3><p>{e(n["body"])}</p></div>' for n in s["items"])
+            + f'</h3><p>{e(n["body"])}</p>{links(n)}</div>' for n in s["items"])
         secs.append(f'<h2 class="sec">{e(s["name"])}</h2>{items}')
     src = "".join(f'<li><a href="{e(u)}" target="_blank" rel="noopener">{e(urllib.parse.urlsplit(u).netloc.removeprefix("www."))}</a></li>' for u in i["sources"])
     return f"""<article class="wrap read">
