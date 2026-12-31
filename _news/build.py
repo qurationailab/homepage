@@ -12,7 +12,8 @@ import datetime, html, json, pathlib, re, urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "http://www.qurationailab.com"
-FLAGS = {"source": "", "summary": "요약본으로 확인", "partial": "원문 일부만 확인", "headline": "제목만 확인"}
+# 원문을 어디까지 확인했는지. 소식 옆에는 표시하지 않고, 맨 아래 안내에 건수로만 밝힌다
+CHECKED = ("source", "partial", "summary", "headline")
 # 기사 안의 링크: original 은 처음 보도하거나 발표한 글, report 는 그것을 전한 다른 보도
 KINDS = {"original": "원문", "report": "관련 보도"}
 CSS = """
@@ -28,8 +29,7 @@ PAGE_CSS = CSS + """
 .key{background:var(--soft);border-radius:16px;padding:22px 26px;margin-top:26px;font-size:17px}.key b{display:block;color:var(--teal);font-size:14px}
 .sec{font-size:25px;margin:52px 0 6px;padding-bottom:12px;border-bottom:1px solid var(--ink)}
 .item{padding:20px 0;border-bottom:1px solid var(--line)}.item h3{font-size:18px}.item p{margin-top:6px;color:#3b3a37}
-.meta,.flag{font:400 14px/1.5 "Noto Sans KR",sans-serif;letter-spacing:0;margin-left:6px;color:var(--sub)}
-.flag{display:inline-block;background:var(--terrasoft);color:var(--terratext);border:1px solid var(--terraline);border-radius:6px;font-size:13px;font-weight:500;padding:1px 8px}
+.meta{font:400 14px/1.5 "Noto Sans KR",sans-serif;letter-spacing:0;margin-left:6px;color:var(--sub)}
 .item .links{font-size:14px;color:var(--sub);margin-top:10px}.links b{color:var(--ink);font-weight:600;margin-right:8px;white-space:nowrap}.links span+b{margin-left:14px}
 .links a{color:var(--teal);text-decoration:underline;text-underline-offset:3px;font-weight:500}.links a::after{content:" ↗"}.links small{font-size:13px;margin-left:4px}.links span+span::before{content:"· ";margin-left:6px}
 .info{margin-top:44px;padding:24px 26px;font-size:15px;color:var(--sub)}.info b{display:block;color:var(--ink)}.info ul{margin-top:8px}.info p+b{margin-top:18px}
@@ -51,7 +51,7 @@ def load():
         assert i["sources"] and all(urllib.parse.urlsplit(u).scheme in ("http", "https") for u in i["sources"]), f"{f.name}: 출처를 확인하세요"
         for s in i["sections"]:
             for n in s["items"]:
-                assert n["checked"] in FLAGS, f"{f.name}: checked 값을 확인하세요"
+                assert n["checked"] in CHECKED, f"{f.name}: checked 값을 확인하세요"
                 for l in n.get("links", []):
                     assert l["kind"] in KINDS and l["name"] and urllib.parse.urlsplit(l["url"]).scheme in ("http", "https"), f"{f.name}: links 를 확인하세요"
         out.append(i)
@@ -114,17 +114,18 @@ def article(i):
         items = "".join(
             f'\n<div class="item"><h3>{e(n["title"])}'
             + (f'<span class="meta">{e(n["meta"])}</span>' if n["meta"] else "")
-            + (f'<span class="flag">{FLAGS[n["checked"]]}</span>' if FLAGS[n["checked"]] else "")
             + f'</h3><p>{e(n["body"])}</p>{links(n)}</div>' for n in s["items"])
         secs.append(f'<h2 class="sec">{e(s["name"])}</h2>{items}')
     src = "".join(f'<li><a href="{e(u)}" target="_blank" rel="noopener">{e(urllib.parse.urlsplit(u).netloc.removeprefix("www."))}</a></li>' for u in i["sources"])
+    k = sum(n["checked"] != "source" for s in i["sections"] for n in s["items"])
+    unread = f"이 가운데 {k}건은 원문 전체가 아니라 원문 일부나 요약본, 제목으로만 확인했습니다. 나머지도 " if k else ""
     return f"""<article class="wrap read">
 <a class="back" href="/news/">← AI 뉴스 목록</a>
 <p class="eye" style="text-transform:none;letter-spacing:0">EdgeofAI, {i["date"][:4]}년 {day(i["date"])}</p>
 <h1>{e(i["title"])}</h1>
 <div class="key"><b>오늘의 핵심</b>{e(i["summary"])}</div>
 {chr(10).join(secs)}
-<div class="card info"><b>알려드립니다</b><p>이 브리핑은 앤트로픽의 AI 클로드가 공개된 보도를 모아 정리했습니다. '요약본으로 확인', '원문 일부만 확인', '제목만 확인' 표시가 있는 소식은 원문 전체를 확인하지 못한 것입니다. 표시가 없는 소식도 사람이 원문과 하나하나 대조한 것은 아니니, 중요한 내용은 링크에서 직접 확인해 주세요. {e(i["note"])}</p><b>출처</b><ul>{src}</ul></div>
+<div class="card info"><b>알려드립니다</b><p>이 브리핑은 앤트로픽의 AI 클로드가 공개된 보도를 모아 정리했습니다. {unread}사람이 원문과 하나하나 대조한 것은 아니니, 중요한 내용은 링크에서 직접 확인해 주세요. {e(i["note"])}</p><b>출처</b><ul>{src}</ul></div>
 </article>"""
 
 
