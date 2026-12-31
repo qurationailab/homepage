@@ -12,7 +12,7 @@ import datetime, html, json, pathlib, re, urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "http://www.qurationailab.com"
-FLAGS = {"source": "", "summary": "요약본으로 확인", "headline": "제목만 확인"}
+FLAGS = {"source": "", "summary": "요약본으로 확인", "partial": "원문 일부만 확인", "headline": "제목만 확인"}
 # 기사 안의 링크: original 은 처음 보도하거나 발표한 글, report 는 그것을 전한 다른 보도
 KINDS = {"original": "원문", "report": "관련 보도"}
 CSS = """
@@ -124,7 +124,7 @@ def article(i):
 <h1>{e(i["title"])}</h1>
 <div class="key"><b>오늘의 핵심</b>{e(i["summary"])}</div>
 {chr(10).join(secs)}
-<div class="card info"><b>알려드립니다</b><p>이 브리핑은 앤트로픽의 AI 클로드가 공개된 보도를 모아 정리했습니다. '요약본으로 확인'이나 '제목만 확인' 표시가 있는 소식은 원문을 직접 확인하지 못한 것입니다. {e(i["note"])}</p><b>출처</b><ul>{src}</ul></div>
+<div class="card info"><b>알려드립니다</b><p>이 브리핑은 앤트로픽의 AI 클로드가 공개된 보도를 모아 정리했습니다. '요약본으로 확인', '원문 일부만 확인', '제목만 확인' 표시가 있는 소식은 원문 전체를 확인하지 못한 것입니다. 표시가 없는 소식도 사람이 원문과 하나하나 대조한 것은 아니니, 중요한 내용은 링크에서 직접 확인해 주세요. {e(i["note"])}</p><b>출처</b><ul>{src}</ul></div>
 </article>"""
 
 
